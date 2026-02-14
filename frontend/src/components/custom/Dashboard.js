@@ -267,7 +267,7 @@ export default function Dashboard() {
                 </Badge>
               </div>
               <p className="font-mono text-xs text-muted-foreground mb-6">
-                Red cells indicate techniques actively emulated by current playbooks. Click any cell for details.
+                Red cells indicate techniques actively emulated by current MayaBooks. Click any cell for details.
               </p>
               <MitreMatrix />
             </div>

@@ -38,7 +38,7 @@ export default function PlaybookDetail() {
       <div className="min-h-screen bg-sentinel-void flex items-center justify-center">
         <div className="text-center">
           <ShieldAlert size={48} className="text-muted-foreground mx-auto mb-4" />
-          <p className="font-heading text-lg text-foreground/60 uppercase tracking-widest">Playbook not found</p>
+          <p className="font-heading text-lg text-foreground/60 uppercase tracking-widest">MayaBook not found</p>
           <button
             data-testid="back-to-dashboard-btn"
             onClick={() => navigate('/')}
