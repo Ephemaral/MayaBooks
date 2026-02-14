@@ -72,6 +72,11 @@ export default function PlaybookDetail() {
               Back to Mayatrail
             </button>
             <div className="flex items-center gap-3">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6">
+                <rect x="1" y="1" width="38" height="38" rx="2" stroke="#00FF94" strokeWidth="1.5" fill="#0A0A0A"/>
+                <path d="M8 28V14L15 22L20 16L25 22L32 14V28" stroke="#00FF94" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M8 32H32" stroke="#00FF94" strokeWidth="1" strokeLinecap="round" strokeDasharray="2 3" opacity="0.5"/>
+              </svg>
               <span className="font-mono text-xs text-muted-foreground">
                 {playbook.id} | v{playbook.version}
               </span>
