@@ -1,0 +1,125 @@
+{
+  "design_system": {
+    "name": "Sentinel Command",
+    "theme": "dark_only",
+    "description": "A tactical, high-contrast cybersecurity dashboard designed for elite SOC analysts. Aesthetic is 'Military Tech' meets 'Cyberpunk' - functional, dense, and electric.",
+    "typography": {
+      "font_families": {
+        "headings": "Chakra Petch, sans-serif",
+        "body": "Inter, sans-serif",
+        "code": "JetBrains Mono, monospace"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap"
+      ],
+      "rules": {
+        "headings": "uppercase tracking-widest font-bold text-primary/90",
+        "subheadings": "font-medium text-muted-foreground tracking-wide",
+        "code_blocks": "bg-black/50 border border-primary/20 p-2 rounded-none text-xs text-primary"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "#050505",
+        "card": "#0A0A0A",
+        "foreground": "#E0E0E0",
+        "primary": "#00FF94",
+        "primary_foreground": "#000000",
+        "secondary": "#00F0FF",
+        "destructive": "#FF3333",
+        "muted": "#1A1A1A",
+        "muted_foreground": "#888888",
+        "border": "#333333",
+        "accent": "#1F2937",
+        "ring": "#00FF94"
+      },
+      "usage": {
+        "primary": "Use for 'Safe', 'Active', 'Success' states and key actions.",
+        "destructive": "Use for 'Threats', 'Critical Alerts', 'Breaches'.",
+        "secondary": "Use for 'Info', 'Links', 'Graph Nodes'.",
+        "card_bg": "Use for all containers. Must use #0A0A0A (Obsidian) to differentiate from #050505 background."
+      }
+    },
+    "spacing": {
+      "scale": "relaxed",
+      "dashboard_gap": "gap-6",
+      "card_padding": "p-6"
+    },
+    "borders": {
+      "radius": "rounded-sm",
+      "style": "border border-border/40 hover:border-primary/50 transition-colors duration-300",
+      "special": "Use 'corner-brackets' (CSS pseudo-elements) for high-value cards."
+    },
+    "shadows": {
+      "card": "shadow-[0_0_15px_rgba(0,0,0,0.5)]",
+      "glow": "shadow-[0_0_10px_rgba(0,255,148,0.2)]"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "type": "bento_grid",
+      "grid_cols": "grid-cols-1 md:grid-cols-12",
+      "sections": [
+        { "name": "StatsTicker", "span": "col-span-full h-12", "content": "Running marquee of active threats/status" },
+        { "name": "PlaybookList", "span": "col-span-12 lg:col-span-8 row-span-2", "content": "Main table of active playbooks" },
+        { "name": "ThreatMap", "span": "col-span-12 lg:col-span-4 row-span-1", "content": "World map or abstract network viz" },
+        { "name": "SystemStatus", "span": "col-span-6 lg:col-span-2", "content": "CPU/Network load (Radial charts)" },
+        { "name": "TeamAvailability", "span": "col-span-6 lg:col-span-2", "content": "Analyst status list" }
+      ]
+    },
+    "playbook_detail": {
+      "structure": "Five-Block Vertical Stream with Sticky Sidebar",
+      "blocks": [
+        "Metadata & Governance (Header info, Severity, SLA)",
+        "Detection & Triage (Alert details, source IP, IoCs)",
+        "Containment Strategy (Lockdown options, Firewall rules)",
+        "Investigation & Eradication (Attack Graph, Timeline)",
+        "Recovery & Lessons Learned (Restoration checklist, Report)"
+      ]
+    }
+  },
+  "components": {
+    "AttackGraph": {
+      "library": "reactflow",
+      "style": "Dark nodes, animated edges for traffic, minimap enabled. Nodes should look like server icons or hacker terminals.",
+      "interactivity": "Click node to see details in side panel."
+    },
+    "MitreMatrix": {
+      "style": "CSS Grid heatmap. Columns = Tactics, Rows = Techniques. Active cells glow Red."
+    },
+    "StatusTracker": {
+      "style": "Step progress bar with chevron shape. Green = Complete, Pulsing Blue = In Progress, Gray = Pending."
+    },
+    "PlaybookCard": {
+      "style": "Card with left-border color coding (Red=Critical, Yellow=High). Reveal detailed stats on hover."
+    }
+  },
+  "assets": {
+    "images": {
+      "analyst_avatar": "https://images.unsplash.com/photo-1732354434112-a8ca835fe4d9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxjeWJlcnNlY3VyaXR5JTIwYW5hbHlzdCUyMGxvb2tpbmclMjBhdCUyMHNjcmVlbnMlMjBkYXJrJTIwbW9kZXxlbnwwfHx8fDE3NzExMDg0ODd8MA&ixlib=rb-4.1.0&q=85",
+      "threat_bg": "https://images.unsplash.com/photo-1548484352-dc0b3cc1bca4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGN5YmVyJTIwdGhyZWF0JTIwZ2xpdGNoJTIwY29kZSUyMHJlZCUyMGJsYWNrfGVufDB8fHx8MTc3MTEwODQ4OHww&ixlib=rb-4.1.0&q=85",
+      "cyber_map_bg": "https://images.unsplash.com/photo-1640697687394-d02650d7ecc6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwd29ybGQlMjBtYXAlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8fDE3NzExMDg0OTV8MA&ixlib=rb-4.1.0&q=85",
+      "app_logo": "https://images.unsplash.com/photo-1765218185091-ecbaa6fb99b1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHRlY2hub2xvZ3klMjBsb2dvfGVufDB8fHx8MTc3MTEwODQ5Nnww&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "preferred": ["ShieldAlert", "Terminal", "Activity", "Network", "Lock", "Unlock", "Server", "Ghost"]
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALLATION: You must install 'reactflow' for the attack graph: `yarn add reactflow`.",
+    "2. FONTS: Add the Google Fonts link to `public/index.html` immediately.",
+    "3. TAILWIND: Update `tailwind.config.js` with the new color palette. Use the specific hex codes provided.",
+    "4. COMPONENTS: Create `src/components/custom/AttackGraph.js` and `src/components/custom/MitreMatrix.js`.",
+    "5. DATA: Create a `src/data/mockData.js` file to hold the Playbook and Attack Path data. Do not hardcode deep in components.",
+    "6. ANIMATION: Use `framer-motion` for subtle entrance effects on the dashboard cards.",
+    "7. STYLE: Ensure NO rounded corners > 4px. This is a 'Hard Tech' design. Use `rounded-sm` or `rounded-none`.",
+    "8. ACCESSIBILITY: Ensure text on the Red/Green backgrounds is readable (use dark text on bright backgrounds)."
+  ],
+  "universal_guidelines": [
+    "Do not use generic 'Inter' for headings. Use 'Chakra Petch'.",
+    "Do not center-align dashboard text. Left-align for data scanning.",
+    "Use 'JetBrains Mono' for all IP addresses, hashes, and IDs.",
+    "Every interactive element must have a hover state that brightens the border."
+  ]
+}
