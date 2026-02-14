@@ -192,6 +192,30 @@ export default function PlaybookDetail() {
                           </li>
                         ))}
                       </ul>
+                      {/* Decision Gate */}
+                      {playbook.detection.decisionGate && (
+                        <div className="mt-4 bg-sentinel-void/50 border border-sentinel-yellow/20 p-4 rounded-sm">
+                          <div className="font-heading text-[10px] uppercase tracking-widest text-sentinel-yellow mb-3 flex items-center gap-1.5">
+                            <Activity size={10} />
+                            Decision Gate Logic
+                          </div>
+                          <div className="space-y-2">
+                            {playbook.detection.decisionGate.rules.map((rule, i) => (
+                              <div key={i} className="flex items-start gap-2">
+                                <span className="font-mono text-[10px] text-sentinel-yellow flex-shrink-0 mt-0.5">IF</span>
+                                <div className="flex-1">
+                                  <code className="font-mono text-[10px] bg-black/50 border border-sentinel-yellow/15 px-2 py-0.5 text-foreground/70">
+                                    {rule.condition}
+                                  </code>
+                                  <span className="font-mono text-[10px] text-sentinel-green ml-2">
+                                    -&gt; {rule.action}
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </TabsContent>
 
                     <TabsContent value="validation">
