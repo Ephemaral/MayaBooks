@@ -633,11 +633,11 @@ export const MITRE_TECHNIQUES_MAP = {
 };
 
 export const TICKER_ITEMS = [
-  { text: "ACTIVE THREAT: S3 exfiltration attempt on bucket prod-customer-data | PB-AWS-S3-DATA-01 engaged", severity: "critical" },
+  { text: "ACTIVE THREAT: S3 exfiltration attempt on bucket prod-customer-data | MayaBook PB-AWS-S3-DATA-01 engaged", severity: "critical" },
   { text: "GUARDRAIL: GR-IAM-002 MFA Delete NOT ENABLED on critical buckets", severity: "critical" },
   { text: "INTEL: New IoC hash linked to Lazarus Group mining operation in ap-southeast-1", severity: "high" },
-  { text: "STATUS: PB-FIN7-CLOUD-04 moved to RECOVERY phase | All federation trusts being rebuilt", severity: "info" },
-  { text: "SYSTEM: Detection engines nominal | Log ingestion: 847 eps | Active rules: 847 | Latency: 12ms", severity: "ok" },
+  { text: "STATUS: MayaBook PB-FIN7-CLOUD-04 moved to RECOVERY phase | All federation trusts being rebuilt", severity: "info" },
+  { text: "MAYATRAIL: Detection engines nominal | Log ingestion: 847 eps | Active rules: 847 | Latency: 12ms", severity: "ok" },
   { text: "ANOMALY: Service Principal sp-prod-automation excessive Key Vault reads (127 in 5 min)", severity: "high" },
 ];
 

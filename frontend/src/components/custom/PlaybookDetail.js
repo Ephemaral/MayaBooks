@@ -44,7 +44,7 @@ export default function PlaybookDetail() {
             onClick={() => navigate('/')}
             className="mt-4 font-mono text-xs text-primary hover:underline"
           >
-            Return to Command Center
+            Return to Mayatrail
           </button>
         </div>
       </div>
@@ -69,7 +69,7 @@ export default function PlaybookDetail() {
               className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-mono text-xs"
             >
               <ArrowLeft size={14} />
-              Back to Command Center
+              Back to Mayatrail
             </button>
             <div className="flex items-center gap-3">
               <span className="font-mono text-xs text-muted-foreground">
