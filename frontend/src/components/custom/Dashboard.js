@@ -85,15 +85,23 @@ export default function Dashboard() {
         <div className="max-w-[1600px] mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-sentinel-green/10 border border-sentinel-green/30 rounded-sm flex items-center justify-center">
-                <ShieldAlert size={20} className="text-sentinel-green" />
+              {/* Mayatrail Logo */}
+              <div className="w-10 h-10 relative">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                  <rect x="1" y="1" width="38" height="38" rx="2" stroke="#00FF94" strokeWidth="1.5" fill="#0A0A0A"/>
+                  <path d="M8 28V14L15 22L20 16L25 22L32 14V28" stroke="#00FF94" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M8 32H32" stroke="#00FF94" strokeWidth="1" strokeLinecap="round" strokeDasharray="2 3" opacity="0.5"/>
+                  <circle cx="8" cy="14" r="1.5" fill="#00FF94"/>
+                  <circle cx="32" cy="14" r="1.5" fill="#00FF94"/>
+                  <circle cx="20" cy="16" r="1.5" fill="#00F0FF"/>
+                </svg>
               </div>
               <div>
                 <h1 data-testid="dashboard-title" className="font-heading text-xl uppercase tracking-widest text-foreground/90">
-                  Sentinel Command
+                  Mayatrail
                 </h1>
                 <p className="font-mono text-xs text-muted-foreground mt-0.5">
-                  IR Playbook Engine v4.2 | {PLAYBOOKS.length} Active Playbooks
+                  MayaBook Engine v4.2 | {PLAYBOOKS.length} Active MayaBooks
                 </p>
               </div>
             </div>
@@ -132,7 +140,7 @@ export default function Dashboard() {
                 className="font-heading text-xs uppercase tracking-widest data-[state=active]:bg-primary/10 data-[state=active]:text-primary rounded-sm px-4"
               >
                 <Terminal size={14} className="mr-2" />
-                Playbooks
+                MayaBooks
               </TabsTrigger>
               <TabsTrigger
                 value="mitre"
@@ -149,7 +157,7 @@ export default function Dashboard() {
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   data-testid="search-input"
-                  placeholder="Search playbooks..."
+                  placeholder="Search MayaBooks..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-9 w-64 bg-sentinel-obsidian border-border/40 font-mono text-xs h-9 rounded-sm focus:border-primary/50"
@@ -191,7 +199,7 @@ export default function Dashboard() {
                   ))
                 ) : (
                   <div className="text-center py-12 text-muted-foreground font-mono text-sm">
-                    No playbooks match your search criteria.
+                    No MayaBooks match your search criteria.
                   </div>
                 )}
               </div>
@@ -235,13 +243,12 @@ export default function Dashboard() {
                 <div className="bg-sentinel-obsidian border border-border/30 p-4">
                   <div className="font-heading text-xs uppercase tracking-widest text-muted-foreground mb-3">
                     <Users size={12} className="inline mr-2" />
-                    SOC Team
+                    Mayatrail Team
                   </div>
                   <div className="space-y-2">
-                    <TeamMember name="Sarah Chen" role="Lead Analyst" status="online" />
-                    <TeamMember name="James Wilson" role="IR Specialist" status="online" />
-                    <TeamMember name="Priya Sharma" role="Threat Intel" status="away" />
-                    <TeamMember name="Alex Kim" role="Cloud Security" status="offline" />
+                    <TeamMember name="Ayush Pathak" role="Founder" status="online" />
+                    <TeamMember name="Himanshu Bhatnagar" role="Founding Engineer" status="online" />
+                    <TeamMember name="Abhishek Lal" role="Co-Founder" status="online" />
                   </div>
                 </div>
               </div>
