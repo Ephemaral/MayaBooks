@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PLAYBOOKS, TICKER_ITEMS, SEVERITY_CONFIG } from '../../data/mockData';
+import { PLAYBOOKS, TICKER_ITEMS, SEVERITY_CONFIG, MITRE_TECHNIQUES_MAP } from '../../data/mockData';
 import PlaybookCard from './PlaybookCard';
 import MitreMatrix from './MitreMatrix';
 import { Badge } from '../ui/badge';
