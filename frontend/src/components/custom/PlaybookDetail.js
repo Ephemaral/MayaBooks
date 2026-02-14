@@ -561,7 +561,7 @@ function ContainmentLevel({ level, checkedItems, toggleCheck }) {
 
   return (
     <div className={`border rounded-sm p-4 ${impactColors[level.impact]}`}>
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex items-center gap-3 mb-2">
         <div className={`font-heading text-xs uppercase tracking-wider ${impactTextColors[level.impact]}`}>
           Level {level.level}: {level.label}
         </div>
@@ -569,21 +569,40 @@ function ContainmentLevel({ level, checkedItems, toggleCheck }) {
           {level.impact} Impact
         </Badge>
       </div>
+      {level.condition && (
+        <div className="font-mono text-[10px] text-muted-foreground mb-3 pl-1">
+          Condition: {level.condition}
+        </div>
+      )}
       <div className="space-y-2">
-        {level.actions.map((action, i) => (
-          <label key={i} className="flex items-start gap-3 cursor-pointer group">
-            <Checkbox
-              data-testid={`containment-${level.level}-action-${i}`}
-              checked={!!checkedItems[`contain-${level.level}-${i}`]}
-              onCheckedChange={() => toggleCheck(`contain-${level.level}-${i}`)}
-              className="mt-0.5 border-border/60 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-            />
-            <span className={`font-mono text-xs transition-all ${checkedItems[`contain-${level.level}-${i}`] ? 'text-primary line-through opacity-60' : 'text-foreground/70 group-hover:text-foreground/90'}`}>
-              {action}
-            </span>
-          </label>
-        ))}
+        {level.actions.map((action, i) => {
+          const isCommand = action.startsWith('aws ') || action.startsWith('grep ') || action.startsWith('SELECT ');
+          return (
+            <label key={i} className="flex items-start gap-3 cursor-pointer group">
+              <Checkbox
+                data-testid={`containment-${level.level}-action-${i}`}
+                checked={!!checkedItems[`contain-${level.level}-${i}`]}
+                onCheckedChange={() => toggleCheck(`contain-${level.level}-${i}`)}
+                className="mt-0.5 border-border/60 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+              />
+              <span className={`text-xs transition-all ${isCommand ? 'font-mono bg-black/50 border border-primary/20 px-2 py-1 rounded-none text-primary/80' : 'font-mono'} ${checkedItems[`contain-${level.level}-${i}`] ? 'text-primary line-through opacity-60' : 'text-foreground/70 group-hover:text-foreground/90'}`}>
+                {action}
+              </span>
+            </label>
+          );
+        })}
       </div>
+      {level.rollback && (
+        <div className="mt-3 pt-3 border-t border-border/20">
+          <div className="font-heading text-[9px] uppercase tracking-widest text-sentinel-yellow mb-1.5 flex items-center gap-1.5">
+            <RefreshCcw size={10} />
+            Rollback Command
+          </div>
+          <code className="font-mono text-[10px] bg-black/50 border border-sentinel-yellow/20 px-2 py-1 text-sentinel-yellow/80 block">
+            {level.rollback}
+          </code>
+        </div>
+      )}
     </div>
   );
 }
